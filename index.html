@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rosario en el tiempo</title>
+<meta name="description" content="Caminá por Rosario en 1725, 1812, 1870, 1910, 1957 y hoy, y cambiá de época sin moverte del lugar.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rosario en el tiempo">
+<meta property="og:description" content="Caminá por Rosario en 1725, 1812, 1870, 1910, 1957 y hoy.">
+<meta property="og:url" content="https://ianduha13.github.io/rosario-en-el-tiempo/">
+<meta property="og:image" content="https://ianduha13.github.io/rosario-en-el-tiempo/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%236fa8d6' d='M2 5h20v5H2zM2 14h20v5H2z'/%3E%3Cpath fill='%23f3efe6' d='M2 10h20v4H2z'/%3E%3C/svg%3E">
+<style>
+:root { --papel: #f6f0e3; --tinta: #14110c; --celeste: #9cc7e6; --velo: rgb(18 15 10 / .5); --letra: Futura, 'Futura PT', 'Avenir Next', 'Century Gothic', 'Trebuchet MS', sans-serif; --cuerpo: 'Gill Sans', 'Gill Sans Nova', 'Avenir Next', 'Segoe UI', sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--tinta); color: var(--papel); font: 16px/1.45 var(--cuerpo); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+#lienzo, #foto, #vuelo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#lienzo { touch-action: none; cursor: grab; outline: 0; } #lienzo:active { cursor: grabbing; }
+#foto { pointer-events: none; opacity: 0; } #foto.va { transition: opacity 1.1s ease; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; } button:focus-visible, input:focus-visible { outline: 2px solid var(--celeste); outline-offset: 4px; border-radius: 4px; }
+.velo { position: fixed; inset: auto 0 0; height: 15rem; pointer-events: none; background: linear-gradient(transparent, rgb(14 11 7 / .66)); }
+
+#placa { position: fixed; left: max(2rem, env(safe-area-inset-left)); bottom: 8.6rem; max-width: 27rem; pointer-events: none; text-shadow: 0 1px 14px rgb(0 0 0 / .55), 0 0 2px rgb(0 0 0 / .4); }
+#anio { font: 500 clamp(3.4rem, 8vw, 5.6rem)/.92 var(--letra); font-variant-numeric: lining-nums; letter-spacing: .01em; }
+#titulo { font: 400 clamp(1.15rem, 2.2vw, 1.5rem)/1.2 var(--letra); margin: .45rem 0 .5rem; }
+#texto { max-width: min(25rem, calc(50vw - 9rem)); text-wrap: pretty; }
+#placa.sale { animation: asoma 1.1s ease both; } #placa.sale #texto { animation: apaga 1.6s 12s ease both; }
+@keyframes asoma { from { opacity: 0; transform: translateY(10px); } } @keyframes apaga { to { opacity: 0; } }
+
+#linea { position: fixed; left: max(2rem, env(safe-area-inset-left)); right: max(2rem, env(safe-area-inset-right)); bottom: max(1.5rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(6, 1fr); }
+#linea button { position: relative; text-align: left; padding: 1.35rem .5rem .3rem 0; min-height: 4.6rem; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+#linea button::before { content: ''; position: absolute; left: 0; right: 0; top: .5rem; height: 2px; background: rgb(246 240 227 / .38); } #linea button:last-child::before { right: auto; width: 0; }
+#linea button::after { content: ''; position: absolute; left: 0; top: .5rem; height: 2px; width: calc(var(--k, 0) * 100%); background: var(--celeste); opacity: 0; } #linea .cargando::after { opacity: 1; }
+#linea i { position: absolute; left: 0; top: calc(.5rem - 5px); width: 12px; height: 12px; border-radius: 50%; background: var(--papel); transition: transform .25s, background .25s; }
+#linea b { display: block; font: 500 1.12rem/1.2 var(--letra); font-variant-numeric: lining-nums; } #linea span { display: block; font-size: .87rem; line-height: 1.25; opacity: .82; }
+#linea button:hover i { transform: scale(1.35); } #linea [aria-current=true] i { background: var(--celeste); transform: scale(1.6); box-shadow: 0 0 0 3px rgb(20 17 12 / .45); } #linea [aria-current=true] span, #linea button:hover span { opacity: 1; }
+#linea .cargando i { animation: late 1s infinite alternate ease-in-out; } @keyframes late { to { transform: scale(1.8); background: var(--celeste); } }
+
+#arriba { position: fixed; top: max(1.25rem, env(safe-area-inset-top)); right: max(1.5rem, env(safe-area-inset-right)); display: flex; gap: .6rem; }
+#arriba [hidden] { display: none; } .boton { padding: .55rem 1rem; min-height: 2.75rem; border-radius: 99px; background: var(--velo); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 .95rem/1 var(--letra); transition: background .2s; } .boton:hover, .boton[aria-pressed=true], .boton[aria-expanded=true] { background: rgb(18 15 10 / .78); }
+#ayuda { position: fixed; top: 5rem; right: max(1.5rem, env(safe-area-inset-right)); width: 19rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: rgb(18 15 10 / .8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } #ayuda[hidden] { display: none; }
+#ayuda dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; } #ayuda dt { font: 500 .95rem/1.5 var(--letra); color: var(--celeste); } #ayuda p { margin-top: .9rem; } #ayuda a { color: var(--celeste); }
+#viaje { position: fixed; top: 1.1rem; left: 50%; transform: translate(-50%, -6rem); display: flex; gap: .8rem; align-items: baseline; padding: .7rem 1.2rem; border-radius: 10px; background: linear-gradient(var(--celeste) 0 0) left bottom / calc(var(--k, 0) * 100%) 3px no-repeat rgb(18 15 10 / .82); overflow: hidden; white-space: nowrap; transition: transform .3s; } #viaje output { min-width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; opacity: .8; } .cambiando:not(:has(#inicio)) #viaje { transform: translateX(-50%); transition-delay: .25s; }
+#aviso { position: fixed; top: 4.4rem; left: 50%; transform: translate(-50%, -11rem); padding: .7rem 1.2rem; border-radius: 10px; background: rgb(18 15 10 / .82); transition: transform .35s; max-width: calc(100vw - 2rem); text-align: center; } #aviso.mal { background: #7c2f1e; } #aviso.ve { transform: translate(-50%, 0); }
+
+#subir { position: fixed; left: 50%; bottom: 8.4rem; transform: translateX(-50%); display: flex; align-items: center; gap: .7rem; padding: .7rem 1.2rem .7rem .8rem; font-size: 1.05rem; white-space: nowrap; } #subir[hidden], .aerea #subir, .cambiando #subir { display: none; } #subir kbd { font: inherit; display: grid; place-items: center; min-width: 1.9rem; height: 1.9rem; border-radius: 7px; background: var(--celeste); color: var(--tinta); } #subir output { min-width: 4.6rem; text-align: right; font-variant-numeric: tabular-nums; opacity: .85; } #subir output[hidden] { display: none; }
+@media (pointer: coarse) { #subir { left: auto; right: 1rem; bottom: 6.4rem; transform: none; } #subir kbd { display: none; } #subir { padding-left: 1.2rem; } }
+
+#vuelo { visibility: hidden; opacity: 0; transition: opacity .5s, visibility 0s .5s; background: var(--tinta); } .aerea #vuelo { visibility: visible; opacity: 1; transition: opacity .5s; }
+#aereas img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#vuelo .velo { position: absolute; } #control { position: absolute; left: max(2rem, env(safe-area-inset-left)); right: max(2rem, env(safe-area-inset-right)); bottom: 1.6rem; } #control p { text-shadow: 0 1px 14px rgb(0 0 0 / .6); } #aereaAnio { font: 500 clamp(3rem, 7vw, 5rem)/1 var(--letra); } #aereaTitulo { font: 400 1.35rem/1.3 var(--letra); }
+#control div { display: flex; gap: .6rem; margin-top: 1rem; } #regla { width: 100%; height: 2.6rem; margin-top: .5rem; appearance: none; -webkit-appearance: none; background: linear-gradient(rgb(246 240 227 / .55) 0 0) center / 100% 2px no-repeat; cursor: ew-resize; }
+#regla::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--celeste); border: 4px solid var(--tinta); box-shadow: 0 0 0 2px var(--celeste); } #regla::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--celeste); border: 4px solid var(--tinta); box-shadow: 0 0 0 2px var(--celeste); }
+.aerea #linea, .aerea #placa, .aerea #arriba, .aerea #ayuda, .limpio #linea, .limpio #placa, .limpio #arriba, .limpio .velo, .limpio #ayuda { display: none; } .aerea #vuelo .velo { display: block; } #placa { transition: opacity .6s; } .maneja #placa { opacity: 0; animation: none; } #linea, .velo { transition: opacity .6s; } .maneja #linea { opacity: .5; } .maneja #linea:hover, .maneja #linea:focus-within { opacity: 1; } .maneja #linea span { visibility: hidden; } .maneja .velo { opacity: .45; } .maneja #subir { left: auto; right: max(2rem, env(safe-area-inset-right)); transform: none; }
+
+#inicio { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; background: var(--tinta); transition: opacity 1.2s; } #inicio.listo { opacity: 0; pointer-events: none; } #inicio > * { position: relative; } #inicio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: brightness(.62) blur(3px); transform: scale(1.02); transition: opacity .5s; } #inicio img.ve { opacity: 1; }
+#inicio h1 { font: 500 clamp(2.4rem, 9vw, 5.5rem)/1 var(--letra); letter-spacing: .12em; margin-right: -.12em; } #inicio p { font: 400 clamp(1.1rem, 3vw, 1.7rem)/1.2 var(--letra); margin: .5rem 0 2.2rem; } #inicio div { width: min(20rem, 70vw); height: 2px; margin: auto; background: linear-gradient(var(--celeste) 0 0) left / calc(var(--k, 0) * 100%) 100% no-repeat rgb(246 240 227 / .22); }
+
+@media (max-width: 760px) {
+  #texto { max-width: 25rem; } #subir { bottom: 13rem; }
+  #linea { left: 1rem; right: 1rem; } #linea span { display: none; } #linea button { min-height: 3.4rem; } #linea b { font-size: .95rem; } #placa { left: 1rem; right: 1rem; bottom: 5.8rem; } #arriba { right: 1rem; left: 1rem; top: 1rem; justify-content: flex-end; flex-wrap: wrap; gap: .45rem; } .boton { padding: .5rem .85rem; font-size: .88rem; } #control { left: 1rem; right: 1rem; }
+}
+@media (max-height: 520px) { #placa { bottom: 5.4rem; } #anio { font-size: 2.6rem; } #texto { display: none; } #linea span { display: none; } #linea button { min-height: 3.2rem; } }
+@media (prefers-reduced-motion: reduce) { #placa.sale, #linea .cargando i { animation: none; } #foto.va { transition-duration: .01s; } }
+</style>
+</head>
+<body>
+<canvas id="lienzo" tabindex="0" aria-label="Rosario en tercera persona"></canvas>
+<canvas id="foto" aria-hidden="true"></canvas>
+<div class="velo"></div>
+<section id="placa" aria-live="polite"><p id="anio"></p><h2 id="titulo"></h2><p id="texto"></p></section>
+<nav id="linea" aria-label="Épocas"></nav>
+<div id="arriba"><button class="boton" id="verMonumento" hidden>Ir al Monumento</button><button class="boton" id="verLugar" hidden>Ir al centro</button><button class="boton" id="verAerea" aria-pressed="false">Vista aérea</button><button class="boton" id="verAyuda" aria-expanded="false" aria-controls="ayuda">Controles</button></div>
+<button class="boton" id="subir" hidden><kbd>F</kbd><span></span><output></output></button>
+<section id="ayuda" hidden><dl><dt>W A S D</dt><dd>caminar</dd><dt>Shift</dt><dd>correr</dd><dt>F</dt><dd>subir o bajar de un auto (desde 1910)</dd><dt>Arrastrar</dt><dd>mirar alrededor</dd><dt>Rueda</dt><dd>acercar o alejar</dd><dt>1 a 6</dt><dd>elegir época</dd><dt>Q y E</dt><dd>época anterior o siguiente</dd><dt>C</dt><dd>ir al centro o volver al río</dd><dt>M</dt><dd>ir al Monumento (1957 y 2025)</dd><dt>V</dt><dd>vista aérea</dd><dt>H</dt><dd>ocultar los textos</dd></dl><p><a href="creditos.html">Fuentes y créditos</a></p></section>
+<section id="vuelo" aria-label="Vista aérea"><div id="aereas"></div><div class="velo"></div><div id="control"><p id="aereaAnio"></p><p id="aereaTitulo"></p><input id="regla" type="range" min="0" max="5" step="0.01" value="0" aria-label="Año"><div><button class="boton" id="entrar">Bajar a la calle</button><button class="boton" id="volver">Volver</button></div></div></section>
+<p id="aviso" role="status"></p>
+<p id="viaje" role="status"><span></span><output></output></p>
+<div id="inicio"><img alt=""><h1>ROSARIO</h1><p>en el tiempo</p><div></div></div>
+<script>{ const q = new URLSearchParams(location.search), a = [1725, 1812, 1870, 1910, 1957, 2025].includes(+q.get('e')) ? q.get('e') : 1910, i = document.querySelector('#inicio img'); i.onload = () => i.classList.add('ve'); i.onerror = () => i.remove(); i.src = `datos/${a}${{ centro: 'c', monumento: 'm' }[q.get('lugar')] || ''}/previa.webp`; }</script>
+<noscript>Esta página necesita JavaScript.</noscript>
+<script>document.getElementById('verAyuda').onclick = e => { const a = document.getElementById('ayuda'); a.hidden = !a.hidden; e.currentTarget.setAttribute('aria-expanded', !a.hidden); };</script>
+<script type="module" src="juego.js"></script>
+</body>
+</html>
